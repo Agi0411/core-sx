@@ -1,0 +1,36 @@
+{
+  "name": "core-sx",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Core SX — editor, MIDI controller and computer instrument for Roland SPD-SX (Tauri + Rust).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build --bundles dmg",
+    "test:ui": "tsx tests/userFeatures.test.ts && tsx tests/decodeAny.test.ts && tsx tests/dom.smoke.test.tsx && tsx tests/kitTransfer.test.ts && tsx tests/metronome.test.ts && tsx tests/uiStyles.test.ts && tsx tests/midiController.test.ts",
+    "tauri:dev:opus": "tauri dev --features opus",
+    "tauri:build:opus": "tauri build --bundles dmg --features opus"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "framer-motion": "^14.0.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "@vp-tw/taipei-sans-tc": "^0.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.4",
+    "typescript": "7.0.2",
+    "vite": "8.1.0",
+    "jsdom": "^31",
+    "tsx": "^4"
+  }
+}

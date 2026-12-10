@@ -1,0 +1,6 @@
+core-sx-cli devices
+core-sx-cli check <SPD-SX folder | backup.zip>
+core-sx-cli play <file> [--device NAME] [--buffer FRAMES] [--seconds N]
+core-sx-cli live [--assign PAD=FILE]... [--device NAME] [--monitor NAME] [--buffer FRAMES]
+                 [--perpad] [--pair PAD=N]... [--midi-in INDEX] [--no-virtual]
+                 [--auto SECONDS] [--seconds N]

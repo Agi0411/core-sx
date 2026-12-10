@@ -1,0 +1,149 @@
+/* ---- text has no background of its own: the container supplies the colour ---- */
+.app-shell output,
+.app-shell .range-row output,
+.app-shell .detail-control output,
+.app-shell .waveform-editor .detail-control output,
+.app-shell .waveform-editor output,
+.app-shell .wave-readout,
+.app-shell .spd-wave-editor .waveform-hint,
+.app-shell[data-theme="cyberpunk"][data-cyber-default="true"] .waveform-editor output,
+.app-shell[data-theme="cyberpunk"][data-cyber-default="true"] .waveform-editor .detail-control output {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- my themes ---- */
+.theme-user-item { display: inline-flex; align-items: center; gap: 2px; margin: 0 6px 6px 0; }
+.theme-user-item .theme-preset { display: inline-flex; align-items: center; gap: 6px; }
+.theme-user-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid; flex: none; }
+.theme-user-del { border: 0; background: transparent; color: inherit; opacity: .55; cursor: pointer; padding: 2px 5px; line-height: 1; border-radius: 6px; }
+.theme-user-del:hover { opacity: 1; }
+.theme-user-empty { opacity: .6; font-size: 12px; }
+.theme-user-save { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.theme-user-save input { flex: 1; min-width: 0; }
+
+/* ---- UI sound switch & settings header fixes ---- */
+.sound-toggle-row .sx-label-with-help,
+.sx-label-with-help { display: inline-flex; align-items: center; gap: 6px; }
+.app-shell .settings-card-head { background: transparent !important; border: 0 !important; margin-bottom: 12px; align-items: center; }
+.app-shell .settings-card-head h2 { margin: 0 !important; background: transparent !important; line-height: 1.25; }
+
+/* ---- Kit transfer & missing audio modal ---- */
+.app-shell .spd-kit-drawer { display: flex !important; flex-direction: column !important; align-items: stretch; }
+.app-shell .spd-kit-drawer-head { flex: 0 0 auto; }
+.app-shell .spd-kit-drawer-actions { flex: 0 0 auto; align-items: center; display: flex; gap: 6px; padding: 8px 12px; flex-wrap: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--core-line, #2a333d) 65%, transparent); }
+.app-shell .spd-kit-drawer-actions .btn { flex: 1 1 0; height: 30px; min-height: 0; max-height: 32px; padding: 4px 8px; line-height: 1.2; white-space: nowrap; }
+.app-shell .spd-kit-list { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.app-shell .spd-kit-list .midi-empty { height: auto; padding: 20px 10px; }
+.spd-kit-card.active .spd-kit-load { border-color: var(--sx-tint, #0a84ff); }
+
+/* ---- Authentic Roland SPD-SX 3x3 + KICK physical layout ---- */
+.app-shell .sx-pads { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; }
+.app-shell .sx-pad.is-shoulder { padding: 6px 9px 7px; border-top: 2px solid color-mix(in srgb, var(--sx-tint, #0a84ff) 32%, var(--sx-hair-strong)); }
+.app-shell .sx-pad.is-main-pad { min-height: 70px; }
+.app-shell .sx-pad.is-kick { grid-column: 1 / -1; display: grid !important; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) !important; align-items: center; gap: 8px; padding: 6px 10px; }
+.app-shell .sx-pad.is-kick .sx-pad-top { grid-column: auto !important; min-width: 110px; }
+.app-shell .sx-pad.is-control-pad { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sx-tint, #0a84ff) 55%, transparent); }
+.app-shell .sx-pad-control-badge { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; background: color-mix(in srgb, var(--sx-tint, #0a84ff) 14%, var(--sx-well)); color: var(--sx-text); font-size: calc(12px * var(--sx-ps)); font-weight: 600; }
+.app-shell .sx-pad-control-badge small { opacity: .8; font-weight: 700; letter-spacing: .04em; }
+.app-shell .sx-pad-control-badge.is-on { background: color-mix(in srgb, var(--sx-switch-on, #30d158) 22%, var(--sx-well)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sx-switch-on, #30d158) 55%, transparent); }
+
+/* ---- Metronome & Setlist page ---- */
+.metronome-page { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; height: 100%; min-height: 0; padding: 12px; overflow: hidden; }
+.metronome-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; padding: 1px; overflow-y: auto; overflow-x: hidden; }
+.metronome-col-setlist { overflow: hidden; }
+.metronome-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--sx-radius, 14px); background: var(--sx-card, #11161d); box-shadow: inset 0 0 0 1px var(--sx-hair, rgba(255,255,255,.12)); }
+.setlist-card { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.setlist-card .metronome-card-head, .setlist-card .theme-user-save, .setlist-card .setlist-now-bar { flex: 0 0 auto; }
+.setlist-card .theme-user-save { margin-top: 0; }
+.setlist-card .theme-user-save .search { margin-bottom: 0; }
+.metronome-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.metronome-current-track { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; background: var(--sx-well, #0c1016); border: 1px solid var(--sx-hair, rgba(255,255,255,.12)); }
+.metronome-track-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; opacity: .72; white-space: nowrap; }
+.metronome-track-title { font-size: 14px; font-weight: 700; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.metronome-track-meta { font-size: 11px; opacity: .72; white-space: nowrap; }
+.metronome-bpm-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.metronome-bpm-readout { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.03em; min-width: 112px; }
+.metronome-bpm-readout small { font-size: 12px; font-weight: 600; opacity: .65; margin-left: 4px; }
+.metronome-leds { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.metronome-led { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--sx-well, #0c1016); border: 1px solid var(--sx-hair, rgba(255,255,255,.12)); opacity: .65; transition: transform .08s, background .08s, opacity .08s; }
+.metronome-led.is-now { opacity: 1; transform: scale(1.08); background: var(--sx-tint, #0a84ff); color: var(--sx-on-tint, #fff); border-color: transparent; }
+.metronome-led.is-now.is-accent { background: var(--sx-switch-on, #30d158); color: #050a07; box-shadow: 0 0 16px color-mix(in srgb, var(--sx-switch-on, #30d158) 55%, transparent); }
+.metronome-controls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.metronome-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+.metronome-field > span { opacity: .78; font-weight: 600; }
+.metronome-row-inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.metronome-preset-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.metronome-preset-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: var(--sx-well, #0c1016); border: 1px solid var(--sx-hair); font-size: 12px; }
+.metronome-preset-chip.active { border-color: var(--sx-tint, #0a84ff); background: color-mix(in srgb, var(--sx-tint, #0a84ff) 16%, transparent); }
+.metronome-preset-chip button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 2px; font: inherit; }
+.setlist-now-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--sx-well, #0c1016); border: 1px solid var(--sx-hair); }
+.setlist-now-meta { text-align: center; min-width: 0; }
+.setlist-now-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.setlist-now-meta small { opacity: .75; font-size: 11px; }
+.setlist-song-list { flex: 1 1 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; overflow-x: hidden; min-height: 120px; max-height: none; padding-right: 2px; }
+.setlist-song-row { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) 70px 74px 82px auto auto; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 10px; background: var(--sx-well, #0c1016); border: 1px solid var(--sx-hair); }
+.setlist-song-row.active { border-color: var(--sx-tint, #0a84ff); background: color-mix(in srgb, var(--sx-tint, #0a84ff) 12%, var(--sx-well)); }
+.setlist-song-row input, .setlist-song-row select { min-width: 0; width: 100%; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--sx-hair); background: var(--sx-card); color: inherit; font-size: 12px; }
+.metronome-pad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.metronome-output-status { font-size: 11px; opacity: .78; line-height: 1.4; }
+.metronome-output-status.is-err { color: #ff6b6b; opacity: 1; }
+@media (max-width: 980px) { .metronome-page { grid-template-columns: 1fr; grid-template-rows: auto; overflow: auto; } .metronome-col-setlist { overflow: visible; } .setlist-card { flex: 0 0 auto; } .setlist-song-list { max-height: 420px; } }
+.missing-audio-modal { width: min(560px, calc(100vw - 36px)); max-height: 82vh; display: flex; flex-direction: column; gap: 12px; }
+.missing-audio-list { overflow-y: auto; max-height: 46vh; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.missing-audio-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--core-line, #2a333d); border-radius: 10px; background: color-mix(in srgb, var(--core-bg, #0b0f14) 88%, var(--core-accent, #dfe7ee) 12%); }
+.missing-audio-info { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.missing-audio-info strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.missing-audio-info small { font-size: 11px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.missing-audio-actions { display: flex; gap: 6px; flex: none; align-items: center; }
+.missing-audio-row.is-resolved { border-color: var(--sx-tint, #0a84ff); }
+.missing-audio-row.is-skipped { opacity: .68; }
+
+/* ---- MIDI monitor and audio settings scroll inside their own box (they must not make the page shrink) ---- */
+.instrument-log { overflow-y: auto; overscroll-behavior: contain; }
+.sx-audio-card { max-height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sx-audio select, .sx-audio-row select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.sx-audio-row { min-width: 0; }
+
+/* ---- stage mode button ---- */
+.stage-mode-btn.on { border-color: var(--core-accent, #dfe7ee); box-shadow: 0 0 0 1px var(--core-accent, #dfe7ee) inset; font-weight: 700; }
+
+/* ---- fonts ---- */
+@font-face { font-family: 'Cubic 11'; src: url('/fonts/Cubic_11.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+@font-face { font-family: 'GenSen Rounded TW'; src: url('/fonts/GenSenRounded2TW-Regular.woff2') format('woff2'); font-weight: 100 599; font-display: swap; }
+@font-face { font-family: 'GenSen Rounded TW'; src: url('/fonts/GenSenRounded2TW-Bold.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+
+/* ---- audio output: explicit Apply ---- */
+.sx-audio-applybar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; padding: 10px 0 4px; position: sticky; bottom: 0; }
+.sx-audio-applybar > span { margin-right: auto; font-size: 12px; opacity: .75; }
+
+/* ---- Dual Kit Name + Metronome Song marquee header & steppers ---- */
+.app-shell .spd-pad-head { gap: 12px; padding: 10px 14px; flex-wrap: nowrap; }
+.app-shell .sx-head-info { flex: 1 1 52%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.app-shell .sx-head-slot { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 6px 10px; border-radius: 11px; background: color-mix(in srgb, var(--core-bg, #0b0e12) 74%, var(--core-accent, #f1f5f9) 7%); border: 1px solid color-mix(in srgb, var(--core-line, #2a333d) 85%, transparent); }
+.app-shell .sx-head-slot.is-song.is-live { border-color: color-mix(in srgb, var(--sx-switch-on, #30d158) 62%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sx-switch-on, #30d158) 20%, transparent); }
+.app-shell .sx-head-slot-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; font-size: calc(10.5px * var(--core-chrome-scale, 1)); font-weight: 800; letter-spacing: .08em; line-height: 1.2; }
+.app-shell .sx-head-badge { color: var(--sx-tint, #0a84ff); white-space: nowrap; }
+.app-shell .sx-head-slot.is-song .sx-head-badge { color: color-mix(in srgb, var(--core-accent, #f1f5f9) 72%, transparent); }
+.app-shell .sx-head-slot.is-song.is-live .sx-head-badge,
+.app-shell .sx-head-slot.is-song.is-live .sx-head-submeta { color: var(--sx-switch-on, #30d158) !important; }
+.app-shell .sx-head-submeta { color: color-mix(in srgb, var(--core-accent, #f1f5f9) 68%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-shell .sx-head-slot-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0; }
+.app-shell .sx-marquee-viewport { position: relative; min-width: 0; width: 100%; overflow: hidden; white-space: nowrap; }
+.app-shell .sx-marquee-span { display: inline-block; width: max-content; max-width: none; white-space: nowrap; will-change: transform; }
+.app-shell .sx-marquee-viewport[data-overflow="1"] { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 14px), transparent 100%); }
+.app-shell .sx-marquee-viewport[data-overflow="1"] .sx-marquee-span { animation: coreSXHeadMarquee var(--sx-marquee-dur, 9s) ease-in-out infinite alternate; }
+.app-shell .sx-marquee-viewport[data-overflow="1"]:hover .sx-marquee-span { animation-play-state: paused; }
+@keyframes coreSXHeadMarquee { 0%, 16% { transform: translateX(0); } 84%, 100% { transform: translateX(var(--sx-marquee-shift, -40px)); } }
+.app-shell .sx-head-title.spd-pad-compact-title { font-size: calc(clamp(19px, 1.55vw, 24px) * var(--core-font-scale, 1)) !important; font-weight: 800 !important; letter-spacing: -.01em; line-height: 1.25 !important; color: var(--core-accent, #f5f5f7) !important; }
+.app-shell .sx-head-steppers { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.app-shell .sx-head-step { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--core-accent, #f1f5f9) 24%, var(--core-line, #2a333d)); background: color-mix(in srgb, var(--core-accent, #f1f5f9) 10%, var(--core-bg, #0b0e12)); color: var(--core-accent, #f1f5f9); font-size: 11px; line-height: 1; cursor: pointer; transition: background .15s, border-color .15s, opacity .15s; }
+.app-shell .sx-head-step:hover:not(:disabled) { background: color-mix(in srgb, var(--sx-tint, #0a84ff) 24%, var(--core-bg, #0b0e12)); border-color: var(--sx-tint, #0a84ff); }
+.app-shell .sx-head-step:active:not(:disabled) { transform: scale(.94); }
+.app-shell .sx-head-step:disabled { opacity: .34; cursor: not-allowed; }
+.app-shell .spd-pad-head-controls { flex: 0 1 auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.app-shell[data-theme="8bit"] :is(.sx-head-slot, .sx-head-step) { border-radius: 0; }
+@media (max-width: 1120px) { .app-shell .spd-pad-head { flex-wrap: wrap; } .app-shell .sx-head-info { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .app-shell .sx-marquee-viewport[data-overflow="1"] .sx-marquee-span { animation: none; } }

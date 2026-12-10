@@ -1,0 +1,8 @@
+[package]
+name = "core-sx-cli"
+version = "2.0.0"
+edition = "2021"
+description = "Command-line harness for testing the Core SX engine on real hardware"
+
+[dependencies]
+core-sx-core = { path = "../core-sx-core", features = ["audio-out"] }

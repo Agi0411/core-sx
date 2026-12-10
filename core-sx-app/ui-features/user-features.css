@@ -1,0 +1,46 @@
+/* ---- text has no background of its own: the container supplies the colour ---- */
+.app-shell output,
+.app-shell .range-row output,
+.app-shell .detail-control output,
+.app-shell .waveform-editor .detail-control output,
+.app-shell .waveform-editor output,
+.app-shell .wave-readout,
+.app-shell .spd-wave-editor .waveform-hint,
+.app-shell[data-theme="cyberpunk"][data-cyber-default="true"] .waveform-editor output,
+.app-shell[data-theme="cyberpunk"][data-cyber-default="true"] .waveform-editor .detail-control output {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- my themes ---- */
+.theme-user-item { display: inline-flex; align-items: center; gap: 2px; margin: 0 6px 6px 0; }
+.theme-user-item .theme-preset { display: inline-flex; align-items: center; gap: 6px; }
+.theme-user-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid; flex: none; }
+.theme-user-del { border: 0; background: transparent; color: inherit; opacity: .55; cursor: pointer; padding: 2px 5px; line-height: 1; border-radius: 6px; }
+.theme-user-del:hover { opacity: 1; }
+.theme-user-empty { opacity: .6; font-size: 12px; }
+.theme-user-save { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.theme-user-save input { flex: 1; min-width: 0; }
+
+/* ---- UI sound switch ---- */
+.sound-toggle-row small { opacity: .6; margin-left: 6px; font-size: 11px; }
+
+/* ---- MIDI monitor and audio settings scroll inside their own box (they must not make the page shrink) ---- */
+.instrument-log { overflow-y: auto; overscroll-behavior: contain; }
+.sx-audio-card { max-height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sx-audio select, .sx-audio-row select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.sx-audio-row { min-width: 0; }
+
+/* ---- stage mode button ---- */
+.stage-mode-btn.on { border-color: var(--core-accent, #dfe7ee); box-shadow: 0 0 0 1px var(--core-accent, #dfe7ee) inset; font-weight: 700; }
+
+/* ---- fonts ---- */
+@font-face { font-family: 'Cubic 11'; src: url('/fonts/Cubic_11.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+@font-face { font-family: 'GenSen Rounded TW'; src: url('/fonts/GenSenRounded2TW-Regular.woff2') format('woff2'); font-weight: 100 599; font-display: swap; }
+@font-face { font-family: 'GenSen Rounded TW'; src: url('/fonts/GenSenRounded2TW-Bold.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+
+/* ---- audio output: explicit Apply ---- */
+.sx-audio-applybar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; padding: 10px 0 4px; position: sticky; bottom: 0; }
+.sx-audio-applybar > span { margin-right: auto; font-size: 12px; opacity: .75; }

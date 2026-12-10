@@ -1,8 +1,8 @@
-# dependencies & build output
+# build output & dependencies
+target/
 node_modules/
 dist/
-dist-electron/
-release/
+core-sx-app/src-tauri/gen/
 *.tsbuildinfo
 
 # macOS / editors
@@ -16,17 +16,13 @@ release/
 *.bak-*
 *.work
 *.orig
+*.sha256
+graphify-out/
+target/release/bundle/dmg/*.dmg
 
-# secrets — never commit signing material or credentials
+# secrets - never commit signing material or credentials
 .env
 .env.*
-!.env.release.example
 *.p12
 *.p8
-*.cer
-*.mobileprovision
-
-# logs & test artefacts
-*.log
-npm-debug.log*
-coverage/
+*.pem

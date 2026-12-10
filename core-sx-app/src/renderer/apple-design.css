@@ -1,0 +1,503 @@
+/* ==========================================================================
+   Core SX — Apple DESIGN.md ("Midnight hardware gallery") Style System
+   Obsidian #000000 · Graphite #0e0e0e · Carbon #1d1d1f · Steel #333336
+   Porcelain #f5f5f7 · Ash #86868b · Apple Blue #0071e3 · Electric #2997ff
+   ========================================================================== */
+
+:root {
+  --color-obsidian: #000000;
+  --color-graphite: #0e0e0e;
+  --color-carbon: #1d1d1f;
+  --gradient-carbon: linear-gradient(180deg, #1d1d1f 0%, #000000 288px);
+  --color-steel: #333336;
+  --color-slate: #6e6e73;
+  --color-ash: #86868b;
+  --color-porcelain: #f5f5f7;
+  --color-white: #ffffff;
+  --color-apple-blue: #0071e3;
+  --color-electric-link: #2997ff;
+  --color-cobalt-link: #0066cc;
+  --color-copper-new: #b64400;
+  --color-optical-yellow: #ffd500;
+  --shadow-subtle: rgb(40, 40, 40) 0px 0px 0px 1px;
+  --shadow-subtle-2: rgb(110, 110, 115) 0px 0px 0px 1px;
+  --font-sf-pro-text: 'SF Pro Text', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-display: 'SF Pro Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --sx-bg: var(--color-obsidian);
+  --sx-fg: var(--color-porcelain);
+  --sx-tint: var(--color-apple-blue);
+  --sx-on-tint: var(--color-white);
+  --sx-switch-on: var(--color-apple-blue);
+  --sx-card: var(--color-carbon);
+  --sx-card-hi: #262629;
+  --sx-well: var(--color-obsidian);
+  --sx-stage-bg: var(--color-obsidian);
+  --sx-hair: var(--color-steel);
+  --sx-hair-strong: var(--color-slate);
+  --sx-text: var(--color-porcelain);
+  --sx-text-2: var(--color-ash);
+  --sx-text-3: var(--color-slate);
+  --sx-wave: var(--color-porcelain);
+  --sx-wave-dim: rgba(245, 245, 247, 0.22);
+  --sx-grid: rgba(255, 255, 255, 0.06);
+  --sx-label: var(--color-ash);
+  --sx-radius: 28px;
+}
+
+/* ---- Base Obsidian canvas & SF Pro typography ---- */
+.app-shell[data-ui-style="apple"][data-theme="system"]:not([data-scheme="light"]) {
+  background: var(--color-obsidian) !important;
+  color: var(--color-porcelain);
+}
+
+.app-shell[data-ui-style="apple"] {
+  font-family: var(--core-font-family, var(--font-sf-pro-text));
+  letter-spacing: -0.016em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell[data-ui-style="apple"] h1,
+.app-shell[data-ui-style="apple"] h2,
+.app-shell[data-ui-style="apple"] .brand strong,
+.app-shell[data-ui-style="apple"] .spd-pad-compact-title,
+.app-shell[data-ui-style="apple"] .sx-pad-name,
+.app-shell[data-ui-style="apple"] .metronome-bpm-readout,
+.app-shell[data-ui-style="apple"] .sx-field-value b {
+  font-family: var(--core-font-family, var(--font-sf-pro-display));
+  font-feature-settings: "numr", "tnum";
+}
+
+/* ---- Global Utility Bar (44-56px compact, Obsidian #000000 + Graphite #0e0e0e contained tabs) ---- */
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .topbar {
+  background: rgba(0, 0, 0, 0.94) !important;
+  border-bottom: 1px solid rgb(40, 40, 40) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: none !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .topbar .top-page-tabs {
+  background: var(--color-graphite) !important;
+  border-radius: 20px !important;
+  padding: 4px !important;
+  border: 0 !important;
+  box-shadow: var(--shadow-subtle) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .topbar .top-page-tabs button {
+  border-radius: 9999px !important;
+  font-size: calc(12px * var(--core-font-scale, 1));
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  padding: 6px 14px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) .topbar .top-page-tabs button:hover:not(:disabled) {
+  color: var(--color-porcelain);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) .topbar .top-page-tabs button.active {
+  background: var(--color-carbon) !important;
+  color: var(--color-white) !important;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-steel) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .brand-mark,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .device-bar,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .toolbar {
+  background: var(--color-graphite) !important;
+  border: 0 !important;
+  box-shadow: var(--shadow-subtle) !important;
+  border-radius: 20px !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .brand-mark {
+  border-radius: 10px !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .device-dot.online {
+  background: var(--color-electric-link) !important;
+  border-color: var(--color-electric-link) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Workspace Stage ---- */
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-pad-page,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .settings-page,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .instrument-mode,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .metronome-page {
+  background: var(--color-obsidian) !important;
+}
+
+/* ---- Contained Header Chrome (20px radius, #0e0e0e Graphite, 1px #282828 keyline) ---- */
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-pad-head,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .instrument-hero {
+  background: var(--color-graphite) !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-subtle) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-pad-compact-title {
+  color: var(--color-porcelain) !important;
+  font-size: calc(clamp(19px, 1.55vw, 24px) * var(--core-font-scale, 1));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Cards & Major Panels (28px corners, Carbon #1d1d1f -> Obsidian #000000, ZERO drop shadow) ---- */
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .sx-wave,
+  .spd-source-panel,
+  .metronome-card,
+  .settings-card,
+  .instrument-card,
+  .pad-section,
+  .waveform-editor,
+  .inspector,
+  .sidebar,
+  .browser-panel,
+  .kit-save-modal,
+  .missing-audio-modal,
+  .settings-credit
+) {
+  background: var(--gradient-carbon) !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  box-shadow: 0 0 0 1px var(--color-steel) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .wave-browser,
+  .wave-browser-head,
+  .wave-browser-foot,
+  .spd-source-head,
+  .spd-source-search-block,
+  .spd-source-tabs,
+  .spd-file-list,
+  .editor-wave-list,
+  .wave-browser-list,
+  .spd-kit-list,
+  .sx-audio-applybar,
+  .settings-head,
+  .settings-control-section,
+  .settings-tab-panel
+) {
+  background: transparent !important;
+  border-color: rgba(51, 51, 54, 0.72) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .settings-control-section,
+  .settings-tab-panel
+) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-kit-drawer,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-menu,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-context-menu,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-context-submenu,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-tag-menu {
+  background: rgba(22, 22, 23, 0.96) !important;
+  backdrop-filter: blur(22px) saturate(1.4);
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 0 0 1px var(--color-steel) !important;
+}
+
+/* ---- Inner Feature Metric Tiles / Pads (#000000 Obsidian tiles inside dark frame, 22px concentric radius, no shadow) ---- */
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-pad,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .pad,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-pad-button,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-group {
+  background: var(--color-obsidian) !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 1px var(--color-steel) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-stage {
+  background: var(--color-obsidian) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--color-steel) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-pad:hover,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-pad-button:hover {
+  background: #0a0a0c !important;
+  box-shadow: inset 0 0 0 1px var(--color-slate) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-pad.is-active,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .pad.selected,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-pad-button.selected {
+  box-shadow: inset 0 0 0 1.5px var(--color-electric-link) !important;
+  background: #080c12 !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-layer,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-pad-layer,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-field,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .setlist-song-row,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .missing-audio-row,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .instrument-routing > div,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .setlist-now-bar,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .metronome-current-track,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .metronome-preset-chip,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .metronome-led {
+  background: var(--color-graphite) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1px rgba(51, 51, 54, 0.85) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .sx-layer.is-active,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-pad-layer.active,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .metronome-preset-chip.active {
+  background: rgba(0, 113, 227, 0.16) !important;
+  box-shadow: inset 0 0 0 1.5px var(--color-electric-link) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-file-row {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) .spd-file-row:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ---- Buttons & Pills (Apple Blue #0071e3 primary, Outlined Explore Pill / Dark Capsule secondary) ---- */
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) :is(.btn, .sx-btn, .theme-option, .theme-preset, .settings-tabs button, .spd-source-tab, .wave-tab) {
+  border-radius: 9999px !important;
+  font-family: var(--core-font-family, var(--font-sf-pro-text));
+  font-size: calc(12px * var(--core-font-scale, 1));
+  font-weight: 500;
+  letter-spacing: -0.12px;
+  box-shadow: none !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(.btn, .btn.mini, .btn.secondary, .sx-btn, .theme-option, .theme-preset, .settings-tabs button, .wave-tab):not(.primary):not(.primary-mini):not(.active):not(.is-primary) {
+  background: rgba(66, 66, 69, 0.36) !important;
+  border: 1px solid var(--color-slate) !important;
+  color: var(--color-porcelain) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(.btn, .btn.mini, .btn.secondary, .sx-btn, .theme-option, .theme-preset, .settings-tabs button, .wave-tab):not(.primary):not(.primary-mini):not(.active):not(.is-primary):hover:not(:disabled) {
+  background: rgba(66, 66, 69, 0.62) !important;
+  border-color: var(--color-ash) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(.btn.primary, .btn.mini.primary, .btn.primary-mini, .btn.active, .btn.mini.active, .sx-btn.is-primary, .spd-source-tab.active, .settings-tabs button.active, .theme-option.active, .theme-preset.active, .wave-tab.active),
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) :is(.btn.primary, .btn.mini.primary, .btn.primary-mini, .sx-btn.is-primary, .spd-source-tab.active, .settings-tabs button.active, .theme-option.active, .theme-preset.active, .wave-tab.active) {
+  background: var(--color-apple-blue) !important;
+  border: 1px solid var(--color-apple-blue) !important;
+  border-radius: 170px !important;
+  color: var(--color-white) !important;
+  font-weight: 500;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) :is(.btn.primary, .btn.mini.primary, .btn.primary-mini, .sx-btn.is-primary):hover:not(:disabled) {
+  background: #0077ed !important;
+  border-color: #0077ed !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(.btn, .sx-btn):disabled {
+  opacity: 0.42 !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) .sx-pad-learn {
+  background: rgba(66, 66, 69, 0.72) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 36px !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .sx-pad-learn[aria-pressed="true"] {
+  background: var(--color-apple-blue) !important;
+  color: var(--color-white) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) .sx-seg {
+  background: var(--color-obsidian) !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 0 0 1px var(--color-steel);
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .sx-seg button.on {
+  background: var(--color-apple-blue) !important;
+  color: var(--color-white) !important;
+  border-radius: 9999px !important;
+}
+
+/* ---- Inputs, Search & Selects (980px pill, rgba(255,255,255,0.04) fill, #6e6e73 border, #0071e3 focus) ---- */
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(
+  input.search,
+  input[type="text"],
+  input[type="number"],
+  select,
+  .kit-save-name,
+  .sysex-row input,
+  .settings-source-name,
+  .theme-user-save input
+) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--color-slate) !important;
+  color: var(--color-porcelain) !important;
+  border-radius: 980px !important;
+  padding-left: 12px;
+  padding-right: 12px;
+  box-shadow: none !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(
+  .setlist-song-row input,
+  .setlist-song-row select,
+  .kit-meta input,
+  .metronome-field input[type="number"],
+  .metronome-field select,
+  .metronome-bpm-bar input[type="number"],
+  .sync-delay-select
+) {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]) :is(
+  input.search,
+  input[type="text"],
+  input[type="number"],
+  select,
+  .kit-save-name,
+  .sysex-row input
+):focus {
+  border-color: var(--color-apple-blue) !important;
+  outline: 1px solid var(--color-apple-blue) !important;
+  outline-offset: 1px;
+}
+
+/* ---- Muted Labels, Links & Copper New Markers ---- */
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .eyebrow,
+  .section-title,
+  .instrument-card-title,
+  .sx-group h4,
+  .sx-field-label,
+  .spd-kit-load small,
+  .spd-file-row small,
+  .sx-wave-file span,
+  .setlist-now-meta small
+) {
+  color: var(--color-ash) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .sx-wave-file strong,
+  .spd-kit-load strong,
+  .spd-file-row span,
+  .setlist-now-meta strong,
+  .metronome-bpm-readout
+) {
+  color: var(--color-porcelain) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-source-tab:not(.active) {
+  background: transparent !important;
+  border: 1px solid var(--color-steel) !important;
+  color: var(--color-ash) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-file-row.selected,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-file-row.assigned,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .kit-item.active,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-kit-card.active .spd-kit-load {
+  background: rgba(41, 151, 255, 0.14) !important;
+  border-color: var(--color-electric-link) !important;
+  box-shadow: inset 0 0 0 1px var(--color-electric-link) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-kit-load,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-kit-delete {
+  background: var(--color-obsidian) !important;
+  border-color: var(--color-steel) !important;
+  border-radius: 16px !important;
+}
+
+/* ---- Statusbar & Copper New Marker ---- */
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .statusbar {
+  background: var(--color-obsidian) !important;
+  border-top: 1px solid rgb(40, 40, 40) !important;
+  color: var(--color-ash) !important;
+}
+
+/* ---- Sliders & Switches ---- */
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) input.sx-slider,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) input[type="range"] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  accent-color: var(--color-electric-link) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .sx-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-electric-link) var(--p, 0%), rgba(255, 255, 255, 0.2) var(--p, 0%)) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) input.sx-switch,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) input[type="checkbox"].sx-switch {
+  border-color: var(--color-steel) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) input.sx-switch:checked,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]):not([data-scheme="light"]):not([data-theme="cyberpunk"]) input[type="checkbox"].sx-switch:checked {
+  background: var(--color-apple-blue) !important;
+  border-color: var(--color-apple-blue) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) input[type="checkbox"]:not(.sx-switch) {
+  border-radius: 5px !important;
+  accent-color: var(--color-apple-blue);
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .metronome-led.is-now {
+  background: var(--color-apple-blue) !important;
+  color: var(--color-white) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .metronome-led.is-now.is-accent {
+  background: var(--color-optical-yellow) !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+/* ---- Structural polish for 28px cards & clean spacing ---- */
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .sx-wave-head,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .spd-source-head,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .spd-kit-drawer-head,
+.app-shell[data-ui-style="apple"]:not([data-theme="8bit"]) .spd-kit-drawer-actions {
+  border-color: rgba(51, 51, 54, 0.7) !important;
+}
+
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .theme-panel-section,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .instrument-log,
+.app-shell[data-ui-style="apple"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .midi-log {
+  background: var(--color-obsidian) !important;
+  border-radius: 20px !important;
+  border-color: var(--color-steel) !important;
+}

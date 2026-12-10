@@ -1,0 +1,2123 @@
+/* ==========================================================================
+   Core SX v2.0 — Stitch UI/UX Layer
+   Tonal surface hierarchy, zero border fatigue, ergonomic layout proportions.
+   Preserves all functional hooks, 10 UI styles, Light/8bit/Cyberpunk support.
+   ========================================================================== */
+
+.app-shell {
+  --v2-canvas: #13151a;
+  --v2-panel: #1a1d24;
+  --v2-well: #222630;
+  --v2-elevated: #2a303d;
+  --v2-hair: #2e3442;
+  --v2-text: #f1f5f9;
+  --v2-muted: #94a3b8;
+  --v2-tint: #2563eb;
+  --v2-tint-hover: #1d4ed8;
+  --v2-tint-text: #60a5fa;
+  --v2-on-tint: #ffffff;
+  --v2-success: #22c55e;
+  --v2-success-bg: #14291e;
+  --v2-warning: #f59e0b;
+  --v2-danger: #dc2626;
+  --v2-r-panel: 12px;
+  --v2-r-ctrl: 8px;
+  --v2-r-sm: 6px;
+}
+
+/* Adapt tokens when user switches to custom / light / special design styles */
+.app-shell[data-scheme="light"]:not([data-theme="8bit"]) {
+  --v2-canvas: color-mix(in srgb, var(--core-bg, #f5f5f5) 94%, #e2e8f0 6%);
+  --v2-panel: #ffffff;
+  --v2-well: color-mix(in srgb, var(--core-bg, #f5f5f5) 86%, #cbd5e1 14%);
+  --v2-elevated: color-mix(in srgb, var(--core-bg, #f5f5f5) 78%, #94a3b8 22%);
+  --v2-hair: color-mix(in srgb, var(--core-line, #cbd5e1) 70%, transparent);
+  --v2-text: #0f172a;
+  --v2-muted: #475569;
+  --v2-tint: #2563eb;
+  --v2-tint-hover: #1d4ed8;
+  --v2-tint-text: #1d4ed8;
+  --v2-on-tint: #ffffff;
+  --v2-success: #15803d;
+  --v2-success-bg: #dcfce7;
+}
+
+.app-shell[data-ui-style="authkit"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-tint: #663af3;
+  --v2-tint-hover: #7a52f5;
+  --v2-tint-text: #a78bfa;
+}
+
+.app-shell[data-ui-style="agentql"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #0b0c0e;
+  --v2-panel: #101624;
+  --v2-well: #161f33;
+  --v2-elevated: #1c2842;
+  --v2-hair: #1f2e4d;
+  --v2-tint: #2862d7;
+  --v2-tint-hover: #305fbd;
+  --v2-tint-text: #60a5fa;
+}
+
+.app-shell[data-ui-style="graphite"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #0a0a0a;
+  --v2-panel: #141414;
+  --v2-well: #1e1e1e;
+  --v2-elevated: #282828;
+  --v2-hair: #2c2c2c;
+}
+
+/* 5 Game UI Styles: GTA 6, Monster Hunter Wild, Pokemon, Devil May Cry, Final Fantasy 7 Rebirth */
+.app-shell[data-ui-style="gta6"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #10081c;
+  --v2-panel: #190e2d;
+  --v2-well: #23143d;
+  --v2-elevated: #2f1b52;
+  --v2-hair: rgba(255, 61, 154, 0.28);
+  --v2-text: #fff0f7;
+  --v2-muted: #c4b5fd;
+  --v2-tint: #ff3d9a;
+  --v2-tint-hover: #ff1f89;
+  --v2-tint-text: #38f2ff;
+  --v2-on-tint: #ffffff;
+  --v2-success: #38f2ff;
+  --v2-success-bg: #0c2b3b;
+  --v2-r-panel: 14px;
+  --v2-r-ctrl: 10px;
+}
+
+.app-shell[data-ui-style="mhwild"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #13100d;
+  --v2-panel: #1d1813;
+  --v2-well: #272019;
+  --v2-elevated: #342a20;
+  --v2-hair: rgba(217, 138, 43, 0.28);
+  --v2-text: #f7ebd8;
+  --v2-muted: #c2b29b;
+  --v2-tint: #d98a2b;
+  --v2-tint-hover: #ea9c3c;
+  --v2-tint-text: #fbbf24;
+  --v2-on-tint: #140f08;
+  --v2-success: #84cc16;
+  --v2-success-bg: #1c290f;
+  --v2-r-panel: 8px;
+  --v2-r-ctrl: 6px;
+}
+
+.app-shell[data-ui-style="pokemon"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #0d1526;
+  --v2-panel: #142038;
+  --v2-well: #1c2c4a;
+  --v2-elevated: #25395e;
+  --v2-hair: rgba(239, 68, 68, 0.26);
+  --v2-text: #f8fafc;
+  --v2-muted: #93c5fd;
+  --v2-tint: #ef4444;
+  --v2-tint-hover: #dc2626;
+  --v2-tint-text: #facc15;
+  --v2-on-tint: #ffffff;
+  --v2-success: #4ade80;
+  --v2-success-bg: #103224;
+  --v2-r-panel: 14px;
+  --v2-r-ctrl: 10px;
+}
+
+.app-shell[data-ui-style="dmc"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #0a070b;
+  --v2-panel: #140c13;
+  --v2-well: #1e121c;
+  --v2-elevated: #2b1827;
+  --v2-hair: rgba(220, 38, 38, 0.30);
+  --v2-text: #f3f4f6;
+  --v2-muted: #cbd5e1;
+  --v2-tint: #dc2626;
+  --v2-tint-hover: #ef4444;
+  --v2-tint-text: #60a5fa;
+  --v2-on-tint: #ffffff;
+  --v2-success: #38bdf8;
+  --v2-success-bg: #0f2536;
+  --v2-r-panel: 6px;
+  --v2-r-ctrl: 4px;
+}
+
+.app-shell[data-ui-style="ff7r"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: #071419;
+  --v2-panel: #0c1f26;
+  --v2-well: #122c35;
+  --v2-elevated: #183a46;
+  --v2-hair: rgba(20, 184, 166, 0.28);
+  --v2-text: #e6fffa;
+  --v2-muted: #99f6e4;
+  --v2-tint: #14b8a6;
+  --v2-tint-hover: #2dd4bf;
+  --v2-tint-text: #5eead4;
+  --v2-on-tint: #041b1a;
+  --v2-success: #34d399;
+  --v2-success-bg: #0a2e25;
+  --v2-r-panel: 10px;
+  --v2-r-ctrl: 7px;
+}
+
+.app-shell[data-theme="solid"]:not([data-ui-style="monad"]):not([data-ui-style="ui"]),
+.app-shell[data-theme="gradient"]:not([data-ui-style="monad"]):not([data-ui-style="ui"]),
+.app-shell[data-custom-palette="1"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-canvas: var(--core-bg, #13151a);
+  --v2-panel: color-mix(in srgb, var(--core-bg, #13151a) 88%, var(--core-accent, #f1f5f9) 12%);
+  --v2-well: color-mix(in srgb, var(--core-bg, #13151a) 80%, var(--core-accent, #f1f5f9) 20%);
+  --v2-elevated: color-mix(in srgb, var(--core-bg, #13151a) 72%, var(--core-accent, #f1f5f9) 28%);
+  --v2-hair: color-mix(in srgb, var(--core-line, #2e3442) 85%, transparent);
+  --v2-text: var(--core-accent, #f1f5f9);
+}
+
+.app-shell[data-tinted-line="1"]:not([data-scheme="light"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --v2-tint: color-mix(in srgb, var(--core-line, #2563eb) 92%, #ffffff 8%);
+  --v2-tint-hover: var(--core-line, #1d4ed8);
+  --v2-tint-text: color-mix(in srgb, var(--core-line, #60a5fa) 82%, #ffffff 18%);
+  --v2-on-tint: #ffffff;
+}
+
+.app-shell[data-theme="cyberpunk"] {
+  --v2-canvas: var(--core-bg, #0a0810);
+  --v2-panel: color-mix(in srgb, var(--core-bg, #0a0810) 86%, var(--core-line, #35e0ff) 14%);
+  --v2-well: color-mix(in srgb, var(--core-bg, #0a0810) 76%, var(--core-line, #35e0ff) 24%);
+  --v2-elevated: color-mix(in srgb, var(--core-bg, #0a0810) 68%, var(--core-line, #35e0ff) 32%);
+  --v2-hair: color-mix(in srgb, var(--core-line, #35e0ff) 45%, transparent);
+  --v2-tint: var(--core-line, #35e0ff);
+  --v2-tint-text: var(--core-line, #35e0ff);
+  --v2-on-tint: #05070a;
+}
+
+.app-shell[data-theme="8bit"] {
+  --v2-r-panel: 0px;
+  --v2-r-ctrl: 0px;
+  --v2-r-sm: 0px;
+}
+
+/* Base shell surface */
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  background: var(--v2-canvas) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell[data-ui-style="gta6"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  background: radial-gradient(70% 55% at 15% 0%, rgba(255, 61, 154, 0.16), transparent 60%), radial-gradient(65% 50% at 88% 100%, rgba(56, 242, 255, 0.14), transparent 60%), #10081c !important;
+}
+
+.app-shell[data-ui-style="mhwild"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  background: radial-gradient(65% 55% at 50% 0%, rgba(217, 138, 43, 0.13), transparent 62%), #13100d !important;
+}
+
+.app-shell[data-ui-style="pokemon"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  background: radial-gradient(65% 50% at 20% 0%, rgba(239, 68, 68, 0.14), transparent 58%), radial-gradient(50% 45% at 85% 95%, rgba(250, 204, 21, 0.10), transparent 58%), #0d1526 !important;
+}
+
+.app-shell[data-ui-style="dmc"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  background: radial-gradient(70% 50% at 80% 0%, rgba(220, 38, 38, 0.14), transparent 58%), radial-gradient(50% 45% at 15% 100%, rgba(96, 165, 250, 0.10), transparent 58%), #0a070b !important;
+}
+
+.app-shell[data-ui-style="ff7r"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  background: radial-gradient(72% 55% at 45% -5%, rgba(20, 184, 166, 0.17), transparent 62%), #071419 !important;
+}
+
+.app-shell .workspace.workspace-single-page {
+  padding: 12px 16px !important;
+}
+
+/* Clean sans-serif & monospace readability on dense data/WAV labels (unless user chose cubic11) */
+.app-shell .spd-file-row,
+.app-shell .sx-layer-name,
+.app-shell .sx-wave-file,
+.app-shell .sx-field-value,
+.app-shell .metronome-bpm-readout,
+.app-shell .instrument-log-row,
+.app-shell .setlist-song-row {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Global Topbar & Statusbar
+   ========================================================================== */
+.app-shell .topbar {
+  background: var(--v2-panel) !important;
+  border-bottom: 1px solid var(--v2-hair) !important;
+  padding: 8px 16px !important;
+  min-height: 54px;
+  gap: 12px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.app-shell .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 auto !important;
+  min-width: 0;
+}
+
+.app-shell .brand strong {
+  color: var(--v2-text) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.app-shell .brand span {
+  color: var(--v2-muted) !important;
+  font-size: 11px !important;
+}
+
+.app-shell .top-page-tabs {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.app-shell .top-page-tabs button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  color: var(--v2-muted) !important;
+  font-weight: 500 !important;
+  padding: 6px 13px !important;
+  transition: background 0.14s ease, color 0.14s ease !important;
+}
+
+.app-shell .top-page-tabs button:hover:not(:disabled):not(.active) {
+  background: color-mix(in srgb, var(--v2-text) 7%, transparent) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell .top-page-tabs button.active {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+  font-weight: 600 !important;
+}
+
+.app-shell .top-page-tabs button:disabled {
+  opacity: 0.35 !important;
+}
+
+.app-shell .topbar-right {
+  gap: 8px !important;
+  align-items: center;
+}
+
+.app-shell .device-bar {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 5px 10px !important;
+}
+
+.app-shell .device-bar.mode-audio_midi {
+  background: var(--v2-success-bg) !important;
+}
+
+.app-shell .device-bar strong {
+  color: var(--v2-text) !important;
+  font-size: 11.5px !important;
+}
+
+.app-shell .device-bar.mode-audio_midi strong {
+  color: var(--v2-success) !important;
+}
+
+.app-shell .device-bar small {
+  color: var(--v2-muted) !important;
+  font-size: 10.5px !important;
+}
+
+.app-shell .statusbar {
+  background: var(--v2-panel) !important;
+  border-top: 1px solid var(--v2-hair) !important;
+  color: var(--v2-muted) !important;
+  padding: 6px 16px !important;
+  font-size: 11.5px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Buttons & Inputs — Remove Border Fatigue, Tonal Surfaces Only
+   ========================================================================== */
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(.btn, .sx-btn, .sx-icon) {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  color: var(--v2-text) !important;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease !important;
+}
+
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(.btn, .sx-btn, .sx-icon):hover:not(:disabled) {
+  background: var(--v2-elevated) !important;
+}
+
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(.btn.primary, .btn.mini.primary, .btn.primary-mini, .btn.active, .btn.mini.active, .sx-btn.is-primary) {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(.btn.primary, .sx-btn.is-primary):hover:not(:disabled) {
+  background: var(--v2-tint-hover) !important;
+}
+
+.app-shell .stage-mode-btn {
+  gap: 5px;
+}
+
+.app-shell .stage-mode-btn.on {
+  background: color-mix(in srgb, var(--v2-warning) 20%, var(--v2-well)) !important;
+  color: var(--v2-warning) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v2-warning) 55%, transparent) !important;
+}
+
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(input.search, input[type="text"], input[type="number"], select, .kit-save-name, .sysex-row input, .settings-source-name, .theme-user-save input) {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(input.search, input[type="text"], input[type="number"], select):focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--v2-tint) !important;
+}
+
+/* ==========================================================================
+   SPD Pad & Editor — Unified Strip + 3x3 Pad Matrix + Full-Width KICK + Deck
+   ========================================================================== */
+.app-shell .spd-pad-page {
+  gap: 12px !important;
+}
+
+.app-shell .spd-pad-head {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 10px 14px !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+.app-shell .sx-head-info {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px 18px !important;
+  flex: 1 1 520px !important;
+  min-width: 0;
+}
+
+.app-shell .sx-head-slot {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.app-shell .sx-head-slot.is-song {
+  position: relative;
+  padding-left: 16px !important;
+  border-left: 1px solid var(--v2-hair) !important;
+}
+
+.app-shell .sx-head-badge {
+  color: var(--v2-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+}
+
+.app-shell .sx-head-submeta {
+  color: var(--v2-muted) !important;
+  background: var(--v2-well) !important;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell .sx-head-slot.is-song .sx-head-title {
+  color: var(--v2-tint-text) !important;
+}
+
+.app-shell .sx-head-title-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  border: 0;
+  border-radius: var(--v2-r-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.app-shell .sx-head-title-btn:hover:not(:disabled) {
+  background: var(--v2-well);
+}
+
+.app-shell .sx-head-title-btn:disabled {
+  cursor: default;
+}
+
+.app-shell .sx-head-caret {
+  font-size: 11px;
+  color: var(--v2-muted);
+  flex: none;
+}
+
+.app-shell .sx-head-step {
+  width: 28px !important;
+  height: 28px !important;
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-sm) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell .sx-head-step:hover:not(:disabled) {
+  background: var(--v2-elevated) !important;
+}
+
+.app-shell .sx-song-quick-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 12px;
+  z-index: 60;
+  width: min(360px, 85vw);
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-radius: var(--v2-r-panel);
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-hair);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  overflow-y: auto;
+}
+
+.app-shell .sx-song-quick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--v2-r-ctrl);
+  background: var(--v2-well);
+  color: var(--v2-text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-shell .sx-song-quick-item:hover {
+  background: var(--v2-elevated);
+}
+
+.app-shell .sx-song-quick-item.active {
+  background: var(--v2-tint);
+  color: var(--v2-on-tint);
+}
+
+.app-shell .sx-song-quick-item small {
+  font-size: 11px;
+  opacity: 0.78;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell .spd-pad-head-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Main workspace split (8 cols left / 4 cols right) */
+.app-shell .sx-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 29vw, 400px) !important;
+  gap: 12px !important;
+}
+
+.app-shell .sx-left {
+  gap: 12px !important;
+}
+
+/* 3x3 Pad Matrix + Full-Width KICK */
+.app-shell .sx-pads-wrap {
+  background: var(--v2-panel);
+  border-radius: var(--v2-r-panel);
+  padding: 12px;
+}
+
+.app-shell .sx-pads {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+@container sxleft (max-width: 520px) {
+  .app-shell .sx-pads {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+.app-shell .sx-pad {
+  background: var(--v2-well) !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 10px 11px !important;
+  gap: 7px !important;
+  min-height: 92px;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease !important;
+}
+
+.app-shell .sx-pad:hover {
+  background: var(--v2-elevated) !important;
+}
+
+.app-shell .sx-pad.is-active {
+  background: var(--v2-elevated) !important;
+  border-color: var(--v2-tint) !important;
+  box-shadow: none !important;
+}
+
+.app-shell .sx-pad.is-hit {
+  transform: scale(0.98);
+  background: color-mix(in srgb, var(--v2-tint) calc(18% + var(--hit, 0) * 35%), var(--v2-elevated)) !important;
+}
+
+.app-shell .sx-pad-top {
+  gap: 6px;
+  overflow: visible !important;
+}
+
+.app-shell .sx-pad-name {
+  background: transparent !important;
+  color: var(--v2-text) !important;
+  padding: 1px 5px !important;
+  margin-left: -3px;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  box-shadow: none !important;
+  font-size: calc(13px * var(--sx-ps)) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.app-shell .sx-pad.is-active .sx-pad-name,
+.app-shell .sx-pad.is-control-pad .sx-pad-name {
+  background: transparent !important;
+  color: var(--v2-tint-text) !important;
+  box-shadow: none !important;
+}
+
+.app-shell .sx-pad-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.app-shell .sx-pad-control-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--v2-panel);
+  color: var(--v2-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.app-shell .sx-pad-learn {
+  background: transparent !important;
+  color: var(--v2-muted) !important;
+  padding: 2px 6px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+}
+
+.app-shell .sx-pad-learn:hover {
+  background: var(--v2-panel) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell .sx-pad-learn[aria-pressed="true"] {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+}
+
+.app-shell .sx-pad-control-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 4px 2px 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.app-shell .sx-pad-control-badge span {
+  font-size: calc(13.5px * var(--sx-ps));
+  font-weight: 600;
+  color: var(--v2-text);
+}
+
+.app-shell .sx-pad-control-badge small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v2-muted);
+}
+
+.app-shell .sx-pad-control-badge.is-on small {
+  color: var(--v2-success);
+}
+
+/* Layer slots inside Pad */
+.app-shell .sx-pad-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.app-shell .sx-layer {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-sm) !important;
+  padding: 3px 5px !important;
+  gap: 7px !important;
+}
+
+.app-shell .sx-layer:hover {
+  background: color-mix(in srgb, var(--v2-text) 7%, transparent) !important;
+}
+
+.app-shell .sx-layer.is-active {
+  background: color-mix(in srgb, var(--v2-tint) 18%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v2-tint) 65%, transparent) !important;
+}
+
+.app-shell .sx-layer.is-empty {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.app-shell .sx-layer-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--v2-tint);
+  color: var(--v2-on-tint);
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+.app-shell .sx-layer-tag i {
+  display: none;
+}
+
+.app-shell .sx-layer.is-empty .sx-layer-tag {
+  background: var(--v2-panel);
+  color: var(--v2-muted);
+}
+
+.app-shell .sx-layer-name {
+  font-size: calc(12.5px * var(--sx-ps));
+  color: var(--v2-text);
+  font-weight: 500 !important;
+}
+
+.app-shell .sx-layer.is-empty .sx-layer-name {
+  color: var(--v2-muted) !important;
+  font-size: calc(11.5px * var(--sx-ps));
+}
+
+/* Full-width horizontal KICK row */
+.app-shell .sx-pad.is-kick {
+  grid-column: 1 / -1;
+  min-height: 0 !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: 14px !important;
+  padding: 8px 12px !important;
+}
+
+.app-shell .sx-pad.is-kick .sx-pad-top {
+  flex: none;
+  gap: 8px;
+}
+
+.app-shell .sx-pad.is-kick .sx-pad-layers {
+  flex: 1 1 auto;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+/* Waveform & FX Deck */
+.app-shell .sx-wave {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+}
+
+.app-shell .sx-seg {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 3px !important;
+}
+
+.app-shell .sx-seg button {
+  border-radius: var(--v2-r-sm) !important;
+  color: var(--v2-muted) !important;
+}
+
+.app-shell .sx-seg button.on {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+  box-shadow: none !important;
+}
+
+.app-shell .sx-stage {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+}
+
+.app-shell .sx-group {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+}
+
+.app-shell .sx-field {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-sm) !important;
+  padding: 7px 10px !important;
+}
+
+.app-shell .sx-field:hover {
+  background: var(--v2-elevated) !important;
+}
+
+/* ==========================================================================
+   Right Sidebar: WAVE BROWSER (Untruncated Pills + One-Click Assign)
+   ========================================================================== */
+.app-shell .spd-source-panel {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 14px !important;
+  gap: 10px !important;
+}
+
+.app-shell .spd-source-tabs {
+  gap: 6px !important;
+  padding-bottom: 4px;
+}
+
+.app-shell .spd-source-tab {
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex: 0 0 auto !important;
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  color: var(--v2-muted) !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+}
+
+.app-shell .spd-source-tab:hover:not(:disabled):not(.active) {
+  background: var(--v2-elevated) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell .spd-source-tab.active {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+}
+
+.app-shell .spd-file-list {
+  gap: 5px !important;
+  padding-right: 2px;
+}
+
+.app-shell .spd-file-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100%;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  background: var(--v2-well) !important;
+  color: var(--v2-text) !important;
+  cursor: pointer;
+  transition: background 0.12s ease !important;
+}
+
+.app-shell .spd-file-row:hover {
+  background: var(--v2-elevated) !important;
+}
+
+.app-shell .spd-file-row.selected {
+  background: color-mix(in srgb, var(--v2-tint) 18%, var(--v2-elevated)) !important;
+  box-shadow: inset 0 0 0 1px var(--v2-tint) !important;
+}
+
+.app-shell .spd-file-info {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.app-shell .spd-file-info > span {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--v2-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell .spd-file-info > small {
+  font-size: 11px;
+  color: var(--v2-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell .v2-assign-btn {
+  flex: none;
+  padding: 4px 10px !important;
+  border: 0 !important;
+  border-radius: var(--v2-r-sm) !important;
+  background: var(--v2-panel) !important;
+  color: var(--v2-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease !important;
+}
+
+.app-shell .spd-file-row:hover .v2-assign-btn,
+.app-shell .spd-file-row.selected .v2-assign-btn {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+}
+
+/* ==========================================================================
+   Metronome & Setlist (5fr Left / 7fr Right, Zero Border Fatigue)
+   ========================================================================== */
+.app-shell .metronome-page {
+  grid-template-columns: minmax(380px, 5fr) minmax(0, 7fr) !important;
+  gap: 14px !important;
+}
+
+.app-shell .metronome-card {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 16px !important;
+}
+
+.app-shell .metronome-current-track,
+.app-shell .setlist-now-bar {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+}
+
+.app-shell .metronome-bpm-bar {
+  background: var(--v2-well) !important;
+  border-radius: var(--v2-r-ctrl);
+  padding: 10px 12px;
+}
+
+.app-shell .metronome-bpm-readout {
+  color: var(--v2-tint-text) !important;
+}
+
+.app-shell .metronome-led {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-sm) !important;
+}
+
+.app-shell .metronome-led.is-now {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+}
+
+.app-shell .metronome-led.is-accent {
+  background: var(--v2-warning) !important;
+  color: #111827 !important;
+}
+
+.app-shell .metronome-preset-chip {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+}
+
+.app-shell .metronome-preset-chip.active {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+}
+
+.app-shell .setlist-song-row {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 7px 10px !important;
+}
+
+.app-shell .setlist-song-row:hover {
+  background: var(--v2-elevated) !important;
+}
+
+.app-shell .setlist-song-row.active {
+  background: color-mix(in srgb, var(--v2-tint) 16%, var(--v2-elevated)) !important;
+  box-shadow: inset 0 0 0 1px var(--v2-tint) !important;
+}
+
+.app-shell .setlist-song-row.active input:first-child {
+  color: var(--v2-tint-text) !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   MIDI / SysEx — Balanced 2-Column (5fr Left Controls / 7fr Expanded Monitor)
+   ========================================================================== */
+.app-shell .instrument-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-shell .instrument-hero {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 12px 16px !important;
+}
+
+.app-shell .instrument-grid.v2-midi-grid {
+  display: grid !important;
+  grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.app-shell .v2-midi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-shell .v2-midi-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-shell .instrument-card {
+  background: var(--v2-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 15px 16px !important;
+}
+
+.app-shell .v2-midi-right .instrument-log-card {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+
+.app-shell .v2-midi-right .instrument-log {
+  flex: 1 1 0;
+  max-height: none !important;
+  min-height: 300px;
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 10px 12px !important;
+}
+
+.app-shell .instrument-routing > div {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 9px 11px !important;
+}
+
+/* ==========================================================================
+   Settings — Left Navigation Sidebar + Ergonomic Constrained Form + Live Meter
+   ========================================================================== */
+.app-shell .settings-page.v2-settings-page {
+  display: grid !important;
+  grid-template-columns: 230px minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: start !important;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-shell .v2-settings-sidebar {
+  background: var(--v2-panel);
+  border-radius: var(--v2-r-panel);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-shell .v2-settings-sidebar .sx-settings-head {
+  padding: 2px 4px 4px;
+}
+
+.app-shell .v2-settings-sidebar .sx-settings-head h1 {
+  font-size: 18px;
+}
+
+.app-shell .v2-settings-sidebar .settings-tabs {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.app-shell .v2-settings-sidebar .settings-tabs button {
+  width: 100%;
+  text-align: left !important;
+  justify-content: flex-start !important;
+  padding: 9px 12px !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--v2-muted) !important;
+  font-weight: 500 !important;
+}
+
+.app-shell .v2-settings-sidebar .settings-tabs button:hover:not(.active) {
+  background: var(--v2-well) !important;
+  color: var(--v2-text) !important;
+}
+
+.app-shell .v2-settings-sidebar .settings-tabs button.active {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+  font-weight: 600 !important;
+}
+
+.app-shell .v2-settings-sidebar-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--v2-hair);
+}
+
+.app-shell .v2-settings-sidebar .settings-credit {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+}
+
+.app-shell .v2-settings-sidebar .credit-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.app-shell .v2-settings-sidebar .credit-grid > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.app-shell .v2-settings-main {
+  background: var(--v2-panel);
+  border-radius: var(--v2-r-panel);
+  padding: 20px 24px;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-shell .v2-settings-inner {
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-shell .v2-settings-inner.is-wide {
+  max-width: 980px;
+}
+
+.app-shell .v2-settings-main .settings-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.app-shell .v2-settings-main .settings-row,
+.app-shell .v2-settings-main .settings-source-row,
+.app-shell .v2-settings-main .sx-audio-sec,
+.app-shell .v2-settings-main .theme-panel-section {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 11px 14px !important;
+}
+
+.app-shell .v2-settings-main .settings-row {
+  display: grid !important;
+  grid-template-columns: 180px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.app-shell .v2-settings-main .settings-row select,
+.app-shell .v2-settings-main .settings-row input[type="range"] {
+  background: var(--v2-panel) !important;
+}
+
+/* PAD Sensitivity 2-col cards with live velocity meter */
+.app-shell .settings-pad-sensitivity-grid.v2-pad-sens-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.app-shell .v2-pad-sens-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--v2-r-ctrl);
+  background: var(--v2-well);
+}
+
+.app-shell .v2-pad-sens-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.app-shell .v2-pad-sens-head b {
+  color: var(--v2-tint-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell .v2-velocity-meter {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--v2-panel);
+  overflow: hidden;
+}
+
+.app-shell .v2-velocity-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--v2-success);
+  transition: width 0.08s ease-out;
+}
+
+/* ==========================================================================
+   High-specificity overrides beating legacy styles.css / apple-design.css /
+   design-systems.css attribute selectors across Apple, Discord, Dark & Light
+   ========================================================================== */
+#root .app-shell .topbar .top-page-tabs {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-panel) !important;
+  padding: 4px !important;
+}
+
+#root .app-shell .topbar .top-page-tabs button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  color: var(--v2-muted) !important;
+  font-weight: 500 !important;
+}
+
+#root .app-shell .topbar .top-page-tabs button:hover:not(:disabled):not(.active) {
+  background: color-mix(in srgb, var(--v2-text) 8%, transparent) !important;
+  color: var(--v2-text) !important;
+}
+
+#root .app-shell .topbar .top-page-tabs button.active {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+#root .app-shell .topbar .device-bar small {
+  max-width: 34ch;
+}
+
+#root .app-shell .settings-page.v2-settings-page {
+  display: grid !important;
+  grid-template-columns: 252px minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 14px 16px !important;
+  overflow: hidden !important;
+  background: var(--v2-canvas) !important;
+}
+
+#root .app-shell .v2-settings-sidebar {
+  background: var(--v2-panel) !important;
+  border-radius: var(--v2-r-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 16px 14px !important;
+}
+
+#root .app-shell .v2-settings-sidebar .settings-tabs {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#root .app-shell .v2-settings-sidebar .settings-tabs button {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 38px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+  padding: 9px 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  color: var(--v2-muted) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+#root .app-shell .v2-settings-sidebar .settings-tabs button:hover:not(.active) {
+  background: var(--v2-well) !important;
+  color: var(--v2-text) !important;
+}
+
+#root .app-shell .v2-settings-sidebar .settings-tabs button.active {
+  background: var(--v2-tint) !important;
+  color: var(--v2-on-tint) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+#root .app-shell .v2-settings-sidebar .settings-credit {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 10px 12px !important;
+  overflow: hidden !important;
+}
+
+#root .app-shell .v2-settings-sidebar .credit-grid > div {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1px !important;
+  min-width: 0;
+}
+
+#root .app-shell .v2-settings-sidebar .credit-grid > div span {
+  word-break: break-all;
+  color: var(--v2-muted);
+}
+
+#root .app-shell .v2-settings-main {
+  background: var(--v2-panel) !important;
+  border-radius: var(--v2-r-panel) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 22px 26px !important;
+  overflow-y: auto !important;
+}
+
+#root .app-shell .v2-settings-inner {
+  width: 100% !important;
+  max-width: 820px !important;
+}
+
+#root .app-shell .v2-settings-inner.is-wide {
+  max-width: 980px !important;
+}
+
+#root .app-shell .v2-settings-main .settings-card {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+#root .app-shell .v2-settings-main .settings-single-card:not(.theme-settings-card):not(.settings-sources-card):not(.sx-audio-card) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#root .app-shell .v2-settings-main .settings-sources-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+#root .app-shell .v2-settings-main .settings-row,
+#root .app-shell .v2-settings-main .settings-source-row,
+#root .app-shell .v2-settings-main .sx-audio-sec,
+#root .app-shell .v2-settings-main .theme-panel-section,
+#root .app-shell .v2-settings-main .v2-pad-sens-card {
+  background: var(--v2-well) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v2-r-ctrl) !important;
+  padding: 12px 15px !important;
+}
+
+#root .app-shell .v2-settings-main .settings-row {
+  grid-template-columns: 200px minmax(0, 1fr) !important;
+}
+
+#root .app-shell .v2-settings-main .settings-supported {
+  padding: 8px 4px;
+  color: var(--v2-muted);
+}
+
+/* Illuminated Stage Mode button + LED indicator across all UI styles & themes */
+#root .app-shell .stage-mode-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+#root .app-shell .stage-mode-btn .sx-stage-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--v2-muted) 65%, transparent);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  flex: none;
+}
+
+#root .app-shell .stage-mode-btn.on,
+#root .app-shell .stage-mode-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #22c55e, #15803d) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+#root .app-shell .stage-mode-btn.on .sx-stage-led,
+#root .app-shell .stage-mode-btn[aria-pressed="true"] .sx-stage-led {
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff, 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+#root .app-shell input[type="range"] {
+  accent-color: var(--v2-tint) !important;
+}
+
+/* Logic Pro style vertical Tempo scrubbing on BPM readout & inputs */
+#root .app-shell .sx-bpm-scrub {
+  cursor: ns-resize !important;
+  touch-action: none;
+}
+
+#root .app-shell .metronome-bpm-readout.sx-bpm-scrub {
+  user-select: none;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: var(--v2-r-sm);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+#root .app-shell .metronome-bpm-readout.sx-bpm-scrub:hover {
+  background: color-mix(in srgb, var(--v2-tint) 14%, transparent);
+}
+
+#root .app-shell .sx-bpm-scrub.is-scrubbing {
+  color: var(--v2-tint-text) !important;
+  background: color-mix(in srgb, var(--v2-tint) 20%, transparent) !important;
+  box-shadow: 0 0 0 1px var(--v2-tint) !important;
+}
+
+/* Compact tidy fit for multi-word game UI & preset labels */
+#root .app-shell .theme-style-section .theme-option-grid button,
+#root .app-shell .theme-recommend-section .theme-preset {
+  font-size: 11.5px !important;
+  line-height: 1.25;
+  min-height: 34px;
+  padding: 6px 8px !important;
+  white-space: normal;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Feature A: Fixed-Left Nav Tabs + macOS Glass Dock (Top/Bottom/Left/Right)
+   ========================================================================== */
+#root .app-shell .top-page-tabs button b {
+  font-weight: inherit;
+}
+
+#root .app-shell[data-nav-layout="fixed-left"] .topbar {
+  display: grid !important;
+  grid-template-columns: auto auto minmax(0, 1fr) !important;
+  align-items: center !important;
+}
+
+#root .app-shell[data-nav-layout="fixed-left"] .topbar .top-page-tabs {
+  justify-self: start !important;
+}
+
+#root .app-shell[data-nav-layout^="dock-"] .topbar {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  align-items: center !important;
+}
+
+/* Workspace clearance when Dock is always visible */
+#root .app-shell[data-nav-layout="dock-bottom"][data-dock-visibility="always"] .workspace.workspace-single-page {
+  padding-bottom: 64px !important;
+}
+#root .app-shell[data-nav-layout="dock-top"][data-dock-visibility="always"] .workspace.workspace-single-page {
+  padding-top: 64px !important;
+}
+#root .app-shell[data-nav-layout="dock-left"][data-dock-visibility="always"] .workspace.workspace-single-page {
+  padding-left: 112px !important;
+}
+#root .app-shell[data-nav-layout="dock-right"][data-dock-visibility="always"] .workspace.workspace-single-page {
+  padding-right: 112px !important;
+}
+
+/* macOS Dock Zone container */
+#root .app-shell .sx-dock-zone {
+  position: fixed;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+#root .app-shell .sx-dock-zone .top-page-tabs {
+  background: color-mix(in srgb, var(--v2-panel) 84%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(1.45);
+  -webkit-backdrop-filter: blur(20px) saturate(1.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 0 1px color-mix(in srgb, var(--v2-text) 14%, transparent) !important;
+  border-radius: 18px !important;
+  padding: 6px !important;
+  gap: 6px !important;
+}
+
+#root .app-shell .sx-dock-zone .top-page-tabs button {
+  padding: 7px 14px !important;
+  border-radius: 12px !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, color 0.14s ease !important;
+}
+
+#root .app-shell .sx-dock-zone.is-bottom .top-page-tabs button:hover:not(:disabled) {
+  transform: scale(1.08) translateY(-3px);
+}
+#root .app-shell .sx-dock-zone.is-top .top-page-tabs button:hover:not(:disabled) {
+  transform: scale(1.08) translateY(3px);
+}
+#root .app-shell .sx-dock-zone.is-left .top-page-tabs button:hover:not(:disabled) {
+  transform: scale(1.08) translateX(3px);
+}
+#root .app-shell .sx-dock-zone.is-right .top-page-tabs button:hover:not(:disabled) {
+  transform: scale(1.08) translateX(-3px);
+}
+
+#root .app-shell .sx-dock-zone.is-bottom {
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+}
+#root .app-shell .sx-dock-zone.is-top {
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+}
+#root .app-shell .sx-dock-zone.is-left {
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#root .app-shell .sx-dock-zone.is-right {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#root .app-shell .sx-dock-zone.is-left .top-page-tabs,
+#root .app-shell .sx-dock-zone.is-right .top-page-tabs {
+  flex-direction: column !important;
+  padding: 10px 8px !important;
+  gap: 8px !important;
+}
+
+#root .app-shell .sx-dock-zone.is-left .top-page-tabs button,
+#root .app-shell .sx-dock-zone.is-right .top-page-tabs button {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 82px !important;
+  min-width: 82px !important;
+  min-height: 54px !important;
+  padding: 9px 8px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+#root .app-shell .sx-dock-zone.is-left .top-page-tabs button span,
+#root .app-shell .sx-dock-zone.is-right .top-page-tabs button span {
+  font-size: 16px !important;
+  line-height: 1 !important;
+  display: block;
+}
+
+#root .app-shell .sx-dock-zone.is-left .top-page-tabs button b,
+#root .app-shell .sx-dock-zone.is-right .top-page-tabs button b {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  display: block;
+}
+
+/* Auto-hide edge sensor + slide reveal + visible edge handle on all 4 sides */
+#root .app-shell .sx-dock-zone .sx-dock-grip {
+  position: absolute;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--v2-tint, var(--accent, #22d3ee)) 72%, #ffffff 28%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--v2-tint, var(--accent, #22d3ee)) 48%, transparent), 0 0 0 1px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+  opacity: 0.92;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#root .app-shell .sx-dock-zone.is-open .sx-dock-grip,
+#root .app-shell .sx-dock-zone:hover .sx-dock-grip {
+  opacity: 0;
+  pointer-events: none;
+}
+#root .app-shell .sx-dock-zone.is-auto .top-page-tabs {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-open .top-page-tabs,
+#root .app-shell .sx-dock-zone.is-auto:hover .top-page-tabs,
+#root .app-shell .sx-dock-zone.is-auto:focus-within .top-page-tabs {
+  opacity: 1;
+  pointer-events: auto;
+}
+#root .app-shell .sx-dock-zone.is-bottom .sx-dock-grip {
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 5px;
+}
+#root .app-shell .sx-dock-zone.is-top .sx-dock-grip {
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 5px;
+}
+#root .app-shell .sx-dock-zone.is-left .sx-dock-grip {
+  top: 50%;
+  right: -16px;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 56px;
+}
+#root .app-shell .sx-dock-zone.is-right .sx-dock-grip {
+  top: 50%;
+  left: -16px;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 56px;
+}
+#root .app-shell .sx-dock-zone.is-auto::before {
+  content: "";
+  position: fixed;
+  pointer-events: auto;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-bottom {
+  bottom: 6px;
+  transform: translate(-50%, calc(100% + 10px));
+  opacity: 1;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-bottom::before {
+  left: -80px;
+  right: -80px;
+  top: -32px;
+  bottom: -12px;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-bottom.is-open,
+#root .app-shell .sx-dock-zone.is-auto.is-bottom:hover,
+#root .app-shell .sx-dock-zone.is-auto.is-bottom:focus-within {
+  transform: translate(-50%, -24px);
+  opacity: 1;
+}
+
+#root .app-shell .sx-dock-zone.is-auto.is-top {
+  top: 6px;
+  transform: translate(-50%, calc(-100% - 10px));
+  opacity: 1;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-top .sx-dock-grip {
+  bottom: -12px;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-top::before {
+  left: -80px;
+  right: -80px;
+  top: -12px;
+  bottom: -24px;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-top.is-open,
+#root .app-shell .sx-dock-zone.is-auto.is-top:hover,
+#root .app-shell .sx-dock-zone.is-auto.is-top:focus-within {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+#root .app-shell .sx-dock-zone.is-auto.is-left {
+  left: 6px;
+  transform: translate(calc(-100% - 12px), -50%);
+  opacity: 1;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-left::before {
+  top: -60px;
+  bottom: -60px;
+  left: -14px;
+  right: -34px;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-left.is-open,
+#root .app-shell .sx-dock-zone.is-auto.is-left:hover,
+#root .app-shell .sx-dock-zone.is-auto.is-left:focus-within {
+  transform: translate(6px, -50%);
+  opacity: 1;
+}
+
+#root .app-shell .sx-dock-zone.is-auto.is-right {
+  right: 6px;
+  transform: translate(calc(100% + 12px), -50%);
+  opacity: 1;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-right::before {
+  top: -60px;
+  bottom: -60px;
+  right: -14px;
+  left: -34px;
+}
+#root .app-shell .sx-dock-zone.is-auto.is-right.is-open,
+#root .app-shell .sx-dock-zone.is-auto.is-right:hover,
+#root .app-shell .sx-dock-zone.is-auto.is-right:focus-within {
+  transform: translate(-6px, -50%);
+  opacity: 1;
+}
+
+/* Disable text selection on draggable audio rows & globally during audio drags */
+#root .app-shell .spd-file-row,
+#root .app-shell .spd-file-row * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+body.sx-audio-dragging,
+body.sx-audio-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* ==========================================================================
+   Feature B: Dual-Ring Radial Assign Wheel (GTA 6 / Monster Hunter Wilds)
+   ========================================================================== */
+@keyframes sxRadialFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sxRadialPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#root .app-shell .sx-radial-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: color-mix(in srgb, var(--v2-canvas) 62%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: sxRadialFade 0.12s ease;
+}
+
+#root .app-shell .sx-radial-drag-pill {
+  position: fixed;
+  z-index: 220;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(11, 17, 24, 0.94);
+  border: 1px solid color-mix(in srgb, var(--accent, #22d3ee) 65%, transparent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  color: #f8fafc;
+  font-size: 11px;
+  max-width: 260px;
+  white-space: nowrap;
+}
+#root .app-shell .sx-radial-drag-pill span {
+  color: var(--accent, #22d3ee);
+}
+#root .app-shell .sx-radial-drag-pill strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#root .app-shell .sx-radial-drag-pill em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #22d3ee) 22%, transparent);
+  color: var(--accent, #22d3ee);
+}
+
+#root .app-shell .sx-radial-shell {
+  position: fixed;
+  width: min(380px, 86vw);
+  height: min(380px, 86vw);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+#root .app-shell .sx-radial-legend {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--v2-panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--v2-hair);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#root .app-shell .sx-radial-legend .is-main {
+  color: var(--v2-tint);
+}
+#root .app-shell .sx-radial-legend .is-sub {
+  color: var(--v2-tint-text);
+}
+#root .app-shell .sx-radial-legend .is-file {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--v2-text);
+  border-left: 1px solid var(--v2-hair);
+  padding-left: 8px;
+}
+
+#root .app-shell .sx-radial-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.52));
+  animation: sxRadialPop 0.13s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#root .app-shell .sx-radial-outer-halo {
+  fill: color-mix(in srgb, var(--v2-panel) 88%, transparent);
+  stroke: var(--v2-hair);
+  stroke-width: 1.5;
+}
+
+#root .app-shell .sx-radial-divider {
+  fill: none;
+  stroke: color-mix(in srgb, var(--v2-text) 16%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+#root .app-shell .sx-radial-wedge {
+  fill: color-mix(in srgb, var(--v2-well) 88%, transparent);
+  stroke: color-mix(in srgb, var(--v2-hair) 90%, transparent);
+  stroke-width: 1;
+  transition: fill 0.08s ease, stroke 0.08s ease;
+}
+
+#root .app-shell .sx-radial-wedge.is-sub {
+  fill: color-mix(in srgb, var(--v2-panel) 92%, var(--v2-well) 8%);
+}
+
+#root .app-shell .sx-radial-wedge.has-wave {
+  fill: color-mix(in srgb, var(--v2-elevated) 88%, var(--v2-tint) 12%);
+}
+
+#root .app-shell .sx-radial-wedge.is-main.is-active {
+  fill: var(--v2-tint);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+#root .app-shell .sx-radial-wedge.is-sub.is-active {
+  fill: color-mix(in srgb, var(--v2-tint-text) 85%, #ffffff 15%);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+#root .app-shell .sx-radial-txt {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--v2-text);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+#root .app-shell .sx-radial-txt.is-layer-tag {
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--v2-muted);
+  letter-spacing: 0.06em;
+}
+
+#root .app-shell .sx-radial-txt.is-active {
+  fill: var(--v2-on-tint);
+}
+
+#root .app-shell .sx-radial-hub {
+  fill: var(--v2-panel);
+  stroke: var(--v2-hair);
+  stroke-width: 2;
+}
+
+#root .app-shell .sx-radial-hub.is-armed {
+  stroke: var(--v2-tint);
+}
+
+#root .app-shell .sx-radial-hub-label {
+  position: absolute;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+#root .app-shell .sx-radial-hub-badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+#root .app-shell .sx-radial-hub-badge.is-main {
+  background: var(--v2-tint);
+  color: var(--v2-on-tint);
+}
+#root .app-shell .sx-radial-hub-badge.is-sub {
+  background: var(--v2-tint-text);
+  color: #0b0f14;
+}
+
+#root .app-shell .sx-radial-hub-label strong {
+  font-size: 13px;
+  color: var(--v2-text);
+  line-height: 1.1;
+}
+
+#root .app-shell .sx-radial-hub-label small {
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--v2-muted);
+}
+
+/* ==========================================================================
+   Feature C: Logic Pro Digit-by-Digit BPM Readout (Carry / Borrow)
+   ========================================================================== */
+#root .app-shell .metronome-bpm-readout.sx-bpm-digits {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  min-width: 146px;
+  padding: 5px 10px;
+  border-radius: var(--v2-r-ctrl);
+  background: var(--v2-panel);
+  user-select: none;
+  touch-action: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#root .app-shell .sx-bpm-digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.62em;
+  padding: 2px 1px;
+  border-radius: 5px;
+  cursor: ns-resize;
+  border-bottom: 2px solid transparent;
+  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+#root .app-shell .sx-bpm-digit.is-frac {
+  font-size: 0.64em;
+  color: var(--v2-muted);
+}
+
+#root .app-shell .sx-bpm-digit:hover {
+  background: color-mix(in srgb, var(--v2-tint) 16%, transparent);
+  color: var(--v2-text);
+  border-bottom-color: color-mix(in srgb, var(--v2-tint) 65%, transparent);
+}
+
+#root .app-shell .sx-bpm-digit.is-scrubbing {
+  background: color-mix(in srgb, var(--v2-tint) 28%, transparent);
+  color: var(--v2-tint-text);
+  border-bottom-color: var(--v2-tint);
+}
+
+#root .app-shell .sx-bpm-dot {
+  color: var(--v2-muted);
+  font-size: 0.72em;
+  padding: 0 1px;
+}
+
+@media (max-width: 980px) {
+  #root .app-shell .settings-page.v2-settings-page {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+  }
+  .app-shell .instrument-grid.v2-midi-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .app-shell .metronome-page {
+    grid-template-columns: 1fr !important;
+  }
+  .app-shell .settings-pad-sensitivity-grid.v2-pad-sens-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

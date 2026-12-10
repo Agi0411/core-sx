@@ -1,31 +1,35 @@
-name: Release
-
-# Push a tag such as v1.1.0 to build the macOS installer and attach it to a GitHub Release.
+# Manual alternative to ./core-sx-app/release.sh: builds the .dmg on GitHub and attaches it to a DRAFT release.
+# NOTE: written without being able to run GitHub Actions - check the first run. Start it from the Actions tab.
+name: Release (manual)
 on:
-  push:
-    tags: ['v*']
-
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release, e.g. v2.0.0 (must match the version in the repo)"
+        required: true
 permissions:
   contents: write
-
 jobs:
-  mac:
-    runs-on: macos-14   # Apple Silicon
+  build-macos:
+    runs-on: macos-latest   # Apple silicon
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: core-sx-app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - run: npm ci
-      # Unsigned build (macOS will ask the user to Control-click → Open on first launch).
-      # For a signed + notarized build, add the secrets described in RELEASE.md
-      # (CSC_LINK, CSC_KEY_PASSWORD, APPLE_API_KEY, APPLE_API_KEY_ID, APPLE_API_ISSUER)
-      # and switch the command to `npm run dist:mac:arm64`.
-      - run: npm run dist:mac:arm64:unsigned
-      - uses: softprops/action-gh-release@v2
+        working-directory: core-sx-app
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          files: |
-            release/*.dmg
-            release/*.zip
-          generate_release_notes: true
+          projectPath: core-sx-app
+          tagName: ${{ inputs.tag }}
+          releaseName: Core SX ${{ inputs.tag }}
+          releaseBody: See CHANGELOG.md
+          releaseDraft: true
+          args: --bundles dmg

@@ -1,21 +1,26 @@
+# NOTE: written without being able to run GitHub Actions - check the first run.
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
-
 jobs:
-  build:
-    # macOS: the MIDI module is a native add-on and Core SX targets macOS
-    runs-on: macos-14
+  test:
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run parser:verify
-      - run: npm run test:fx
-      - run: npm run build
+          cache-dependency-path: core-sx-app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Rust tests
+        run: cargo test --release -p core-sx-core
+      - name: UI tests and build
+        working-directory: core-sx-app
+        run: |
+          npm ci
+          npm run test:ui
+          npm run build

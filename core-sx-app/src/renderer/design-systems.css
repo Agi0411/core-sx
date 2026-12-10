@@ -1,0 +1,695 @@
+/* ==========================================================================
+   Core SX — Multi-Design-System Layer (AgentQL · AuthKit · Factory ·
+   Discord · Graphite · Fey · Monad · Ui) + Unified Switch & Square Waveform
+   ========================================================================== */
+
+/* ---- Unified Switch (.sx-switch): matches active style, fixes min-height:32px stretch ---- */
+.app-shell input.sx-switch,
+.app-shell .settings-row input.sx-switch,
+.app-shell .settings-page input.sx-switch {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: relative !important;
+  display: inline-block !important;
+  flex: none !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 9999px !important;
+  border: 1px solid var(--sx-hair-strong, rgba(255, 255, 255, 0.24)) !important;
+  background: color-mix(in srgb, var(--sx-fg, #eef2f6) 14%, var(--sx-well, #0c1015)) !important;
+  box-shadow: none !important;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.app-shell .sx-toggle.is-inline input.sx-switch {
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+}
+
+.app-shell input.sx-switch::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 2px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 9999px !important;
+  background: var(--sx-text, #f5f5f7) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  transform: translateY(-50%) !important;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.app-shell .sx-toggle.is-inline input.sx-switch::after {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.app-shell input.sx-switch:checked,
+.app-shell .settings-row input.sx-switch:checked,
+.app-shell .settings-page input.sx-switch:checked {
+  background: var(--sx-switch-on, var(--sx-tint, #0a84ff)) !important;
+  border-color: var(--sx-switch-on, var(--sx-tint, #0a84ff)) !important;
+}
+
+.app-shell input.sx-switch:checked::after {
+  background: var(--sx-on-tint, #ffffff) !important;
+  transform: translate(18px, -50%) !important;
+}
+
+.app-shell .sx-toggle.is-inline input.sx-switch:checked::after {
+  transform: translate(16px, -50%) !important;
+}
+
+.app-shell[data-theme="8bit"] input.sx-switch,
+.app-shell[data-theme="8bit"] input.sx-switch::after,
+.app-shell[data-ui-style="factory"] input.sx-switch,
+.app-shell[data-ui-style="factory"] input.sx-switch::after {
+  border-radius: 2px !important;
+}
+
+/* System default switch follows active tint instead of iOS neon green */
+.app-shell[data-ui-style="system"]:not([data-theme="cyberpunk"]) {
+  --sx-switch-on: var(--sx-tint, #0a84ff);
+}
+
+/* ---- Audio editing graphic areas always keep sharp right-angle outer frames ---- */
+.app-shell[data-ui-style] :is(
+  .sx-stage,
+  .sx-canvas,
+  .waveform-canvas-wrap,
+  .waveform-canvas,
+  .spd-wave-canvas,
+  .sx-eq-plot,
+  .sx-eq-plot svg,
+  .sx-out canvas,
+  .sx-gr .bar,
+  .standalone-track canvas
+) {
+  border-radius: 0 !important;
+}
+
+/* ---- Per-style design tokens ---- */
+
+/* 1. AgentQL — Aurora glow over a midnight terminal */
+.app-shell[data-ui-style="agentql"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #0b0c0e;
+  --ds-canvas-bg: radial-gradient(78% 70% at 38% -15%, rgba(98, 95, 255, 0.24) 0%, transparent 62%), radial-gradient(40% 35% at 85% 95%, rgba(255, 125, 218, 0.14) 0%, transparent 60%), #0b0c0e;
+  --ds-chrome: #0e111b;
+  --ds-card: #0d172b;
+  --ds-card-hi: #12244f;
+  --ds-well: #0e111b;
+  --ds-border: #172540;
+  --ds-border-strong: #24375a;
+  --ds-fg: #ffffff;
+  --ds-muted: #abaebb;
+  --ds-tint: #2862d7;
+  --ds-tint-hover: #305fbd;
+  --ds-on-tint: #ffffff;
+  --ds-switch-on: #2862d7;
+  --ds-r-card: 12px;
+  --ds-r-tile: 10px;
+  --ds-r-ctrl: 8px;
+  --ds-r-btn: 9999px;
+  --ds-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+}
+
+/* 2. AuthKit — Frosted glass cathedral at midnight */
+.app-shell[data-ui-style="authkit"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #05060f;
+  --ds-canvas-bg: radial-gradient(60% 45% at 50% -10%, rgba(102, 58, 243, 0.18) 0%, transparent 70%), #05060f;
+  --ds-chrome: rgba(20, 24, 38, 0.88);
+  --ds-card: rgba(20, 25, 40, 0.78);
+  --ds-card-hi: #2f343e;
+  --ds-well: rgba(11, 14, 26, 0.9);
+  --ds-border: rgba(186, 215, 247, 0.16);
+  --ds-border-strong: rgba(186, 215, 247, 0.28);
+  --ds-fg: #d1e4fa;
+  --ds-muted: #9da7ba;
+  --ds-tint: #663af3;
+  --ds-tint-hover: #7a52f5;
+  --ds-on-tint: #ffffff;
+  --ds-switch-on: #663af3;
+  --ds-r-card: 16px;
+  --ds-r-tile: 12px;
+  --ds-r-ctrl: 6px;
+  --ds-r-btn: 999px;
+  --ds-shadow: inset 0 1px 1px rgba(216, 236, 248, 0.14), 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* 3. Factory — Terminal war room at midnight */
+.app-shell[data-ui-style="factory"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #101010;
+  --ds-canvas-bg: #101010;
+  --ds-chrome: #101010;
+  --ds-card: #161413;
+  --ds-card-hi: #1d1a18;
+  --ds-well: #101010;
+  --ds-border: #3d3a39;
+  --ds-border-strong: #6b6562;
+  --ds-fg: #eeeeee;
+  --ds-muted: #8a8380;
+  --ds-tint: #ee6018;
+  --ds-tint-hover: #ff7430;
+  --ds-on-tint: #101010;
+  --ds-switch-on: #ee6018;
+  --ds-r-card: 10px;
+  --ds-r-tile: 6px;
+  --ds-r-ctrl: 3px;
+  --ds-r-btn: 3px;
+  --ds-shadow: none;
+}
+
+/* 4. Discord — Cosmic dark & Blurple */
+.app-shell[data-ui-style="discord"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #1e2126;
+  --ds-canvas-bg: linear-gradient(180deg, #1a1d26 0%, #23272a 100%);
+  --ds-chrome: #23272a;
+  --ds-card: #2c2f33;
+  --ds-card-hi: #36393f;
+  --ds-well: #23272a;
+  --ds-border: #50555f;
+  --ds-border-strong: #6a707c;
+  --ds-fg: #ffffff;
+  --ds-muted: #babcd9;
+  --ds-tint: #5865f2;
+  --ds-tint-hover: #4752c4;
+  --ds-on-tint: #ffffff;
+  --ds-switch-on: #5865f2;
+  --ds-r-card: 16px;
+  --ds-r-tile: 12px;
+  --ds-r-ctrl: 10px;
+  --ds-r-btn: 12px;
+  --ds-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* 5. Graphite — Luminous terminal lattice */
+.app-shell[data-ui-style="graphite"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #0a0a0a;
+  --ds-canvas-bg: #0a0a0a;
+  --ds-chrome: #171717;
+  --ds-card: #121212;
+  --ds-card-hi: #1d1d1d;
+  --ds-well: #0a0a0a;
+  --ds-border: #262626;
+  --ds-border-strong: #464646;
+  --ds-fg: #fafafa;
+  --ds-muted: #a1a1a1;
+  --ds-tint: #e5e5e5;
+  --ds-tint-hover: #ffffff;
+  --ds-on-tint: #0a0a0a;
+  --ds-switch-on: #e5e5e5;
+  --ds-r-card: 10px;
+  --ds-r-tile: 8px;
+  --ds-r-ctrl: 8px;
+  --ds-r-btn: 8px;
+  --ds-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 6. Fey — Nocturnal Bloomberg terminal */
+.app-shell[data-ui-style="fey"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #0b0b0b;
+  --ds-canvas-bg: #0b0b0b;
+  --ds-chrome: #0b0b0b;
+  --ds-card: #191919;
+  --ds-card-hi: #222222;
+  --ds-well: #131313;
+  --ds-border: #2f2f2f;
+  --ds-border-strong: #525252;
+  --ds-fg: #ffffff;
+  --ds-muted: #868f97;
+  --ds-tint: #479ffa;
+  --ds-tint-hover: #64b0ff;
+  --ds-on-tint: #0b0b0b;
+  --ds-switch-on: #479ffa;
+  --ds-r-card: 16px;
+  --ds-r-tile: 12px;
+  --ds-r-ctrl: 10px;
+  --ds-r-btn: 99px;
+  --ds-shadow: 0 0 36px rgba(0, 0, 0, 0.72);
+}
+
+/* 7. Monad — Editorial tech journal on warm parchment (Light) */
+.app-shell[data-ui-style="monad"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #f6f3f1;
+  --ds-canvas-bg: #f6f3f1;
+  --ds-chrome: #f6f3f1;
+  --ds-card: #ffffff;
+  --ds-card-hi: #cfdaf5;
+  --ds-well: #efebe7;
+  --ds-border: #cecac8;
+  --ds-border-strong: #9e9a97;
+  --ds-fg: #000000;
+  --ds-muted: #4e4d4d;
+  --ds-tint: #2b59d1;
+  --ds-tint-hover: #2149b3;
+  --ds-on-tint: #ffffff;
+  --ds-switch-on: #2b59d1;
+  --ds-r-card: 24px;
+  --ds-r-tile: 16px;
+  --ds-r-ctrl: 12px;
+  --ds-r-btn: 100px;
+  --ds-shadow: none;
+}
+
+/* 8. Ui — Clinical blueprint on frosted paper (Light) */
+.app-shell[data-ui-style="ui"]:not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --ds-canvas: #f5f5f5;
+  --ds-canvas-bg: #f5f5f5;
+  --ds-chrome: #ffffff;
+  --ds-card: #ffffff;
+  --ds-card-hi: #fafafa;
+  --ds-well: #fafafa;
+  --ds-border: #e5e5e5;
+  --ds-border-strong: #c4c4c4;
+  --ds-fg: #0a0a0a;
+  --ds-muted: #737373;
+  --ds-tint: #0a0a0a;
+  --ds-tint-hover: #262626;
+  --ds-on-tint: #fafafa;
+  --ds-switch-on: #0a0a0a;
+  --ds-r-card: 24px;
+  --ds-r-tile: 12px;
+  --ds-r-ctrl: 18px;
+  --ds-r-btn: 18px;
+  --ds-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(10, 10, 10, 0.05);
+}
+
+/* ---- Shared structural application for the 8 new design systems ---- */
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) {
+  --sx-bg: var(--ds-canvas);
+  --sx-fg: var(--ds-fg);
+  --sx-tint: var(--ds-tint);
+  --sx-on-tint: var(--ds-on-tint);
+  --sx-switch-on: var(--ds-switch-on);
+  --sx-card: var(--ds-card);
+  --sx-card-hi: var(--ds-card-hi);
+  --sx-well: var(--ds-well);
+  --sx-stage-bg: var(--ds-well);
+  --sx-hair: var(--ds-border);
+  --sx-hair-strong: var(--ds-border-strong);
+  --sx-text: var(--ds-fg);
+  --sx-text-2: var(--ds-muted);
+  --sx-text-3: var(--ds-muted);
+  --sx-wave: var(--ds-fg);
+  --sx-wave-dim: color-mix(in srgb, var(--ds-fg) 24%, transparent);
+  --sx-grid: color-mix(in srgb, var(--ds-fg) 8%, transparent);
+  --sx-label: var(--ds-muted);
+  --sx-radius: var(--ds-r-card);
+  background: var(--ds-canvas-bg) !important;
+  color: var(--ds-fg) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .topbar {
+  background: var(--ds-chrome) !important;
+  border-bottom: 1px solid var(--ds-border) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .topbar .top-page-tabs,
+  .device-bar,
+  .toolbar,
+  .spd-pad-head,
+  .instrument-hero
+) {
+  background: var(--ds-well) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ds-r-card) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .topbar .top-page-tabs button {
+  border-radius: var(--ds-r-btn) !important;
+  color: var(--ds-muted) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .topbar .top-page-tabs button.active {
+  background: var(--ds-tint) !important;
+  color: var(--ds-on-tint) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .sx-wave,
+  .spd-source-panel,
+  .metronome-card,
+  .settings-card,
+  .instrument-card,
+  .pad-section,
+  .waveform-editor,
+  .inspector,
+  .sidebar,
+  .browser-panel,
+  .kit-save-modal,
+  .missing-audio-modal,
+  .settings-credit
+) {
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ds-r-card) !important;
+  box-shadow: var(--ds-shadow) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .wave-browser,
+  .wave-browser-head,
+  .wave-browser-foot,
+  .spd-source-head,
+  .spd-source-search-block,
+  .spd-source-tabs,
+  .spd-file-list,
+  .editor-wave-list,
+  .wave-browser-list,
+  .spd-kit-list,
+  .sx-audio-applybar,
+  .settings-head,
+  .settings-control-section,
+  .settings-tab-panel,
+  .settings-page,
+  .spd-pad-page,
+  .instrument-mode
+) {
+  background: transparent !important;
+  border-color: var(--ds-border) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .sx-pad,
+  .pad,
+  .spd-pad-button,
+  .sx-group,
+  .sx-audio-sec,
+  .theme-panel-section,
+  .instrument-log,
+  .midi-log
+) {
+  background: var(--ds-well) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ds-r-tile) !important;
+  box-shadow: none !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(.sx-pad.is-active, .pad.selected, .spd-pad-button.selected) {
+  border-color: var(--ds-tint) !important;
+  box-shadow: inset 0 0 0 1px var(--ds-tint) !important;
+  background: var(--ds-card-hi) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .sx-layer,
+  .spd-pad-layer,
+  .sx-field,
+  .setlist-song-row,
+  .missing-audio-row,
+  .setlist-now-bar,
+  .metronome-current-track,
+  .metronome-preset-chip,
+  .metronome-led
+) {
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ds-r-ctrl) !important;
+  box-shadow: none !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(.sx-layer.is-active, .spd-pad-layer.active, .metronome-preset-chip.active) {
+  border-color: var(--ds-tint) !important;
+  background: color-mix(in srgb, var(--ds-tint) 16%, var(--ds-card)) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .btn,
+  .sx-btn,
+  .theme-option,
+  .theme-preset,
+  .settings-tabs button,
+  .spd-source-tab,
+  .wave-tab
+) {
+  border-radius: var(--ds-r-btn) !important;
+  box-shadow: none !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .btn,
+  .btn.mini,
+  .btn.secondary,
+  .sx-btn,
+  .theme-option,
+  .theme-preset,
+  .settings-tabs button,
+  .wave-tab
+):not(.primary):not(.primary-mini):not(.active):not(.is-primary) {
+  background: var(--ds-well) !important;
+  border: 1px solid var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  .btn.primary,
+  .btn.mini.primary,
+  .btn.primary-mini,
+  .btn.active,
+  .btn.mini.active,
+  .sx-btn.is-primary,
+  .spd-source-tab.active,
+  .settings-tabs button.active,
+  .theme-option.active,
+  .theme-preset.active,
+  .wave-tab.active
+) {
+  background: var(--ds-tint) !important;
+  border: 1px solid var(--ds-tint) !important;
+  color: var(--ds-on-tint) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .sx-seg {
+  background: var(--ds-well) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ds-r-btn) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .sx-seg button.on {
+  background: var(--ds-tint) !important;
+  color: var(--ds-on-tint) !important;
+  border-radius: var(--ds-r-btn) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) :is(
+  input.search,
+  input[type="text"],
+  input[type="number"],
+  select,
+  .kit-save-name,
+  .sysex-row input,
+  .settings-source-name,
+  .theme-user-save input
+) {
+  background: var(--ds-well) !important;
+  border: 1px solid var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+  border-radius: var(--ds-r-ctrl) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .statusbar {
+  background: var(--ds-chrome) !important;
+  border-top: 1px solid var(--ds-border) !important;
+  color: var(--ds-muted) !important;
+}
+
+.app-shell:is(
+  [data-ui-style="agentql"],
+  [data-ui-style="authkit"],
+  [data-ui-style="factory"],
+  [data-ui-style="discord"],
+  [data-ui-style="graphite"],
+  [data-ui-style="fey"],
+  [data-ui-style="monad"],
+  [data-ui-style="ui"]
+):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .metronome-led.is-now {
+  background: var(--ds-tint) !important;
+  color: var(--ds-on-tint) !important;
+}
+
+/* Light-mode dropdown/contrast safeguards for Monad and Ui */
+.app-shell:is([data-ui-style="monad"], [data-ui-style="ui"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) select option {
+  background: var(--ds-card);
+  color: var(--ds-fg);
+}
+
+.app-shell:is([data-ui-style="monad"], [data-ui-style="ui"]):not([data-theme="8bit"]):not([data-theme="cyberpunk"]) .spd-source-tab:not(.active) {
+  background: transparent !important;
+  border: 1px solid var(--ds-border) !important;
+  color: var(--ds-muted) !important;
+}
